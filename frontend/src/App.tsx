@@ -36,7 +36,7 @@ export default function App() {
       </div>
       <header className="flex items-center justify-between px-6 py-4 border-b border-white/10 sticky top-0 z-50 bg-[#080b14]/80 backdrop-blur-sm">
         <div className="flex items-center gap-2">
-          <span className="text-2xl">🪪</span>
+          <span className="text-2xl">📛</span>
           <span className="font-bold text-white text-lg">onchain<span className="text-[#3b82f6]">Name</span></span>
           <span className="hidden sm:block text-xs text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded-full border border-slate-700">Arc Testnet</span>
         </div>
@@ -44,12 +44,12 @@ export default function App() {
       </header>
       <main className="relative z-10 max-w-xl mx-auto px-4 py-8">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🪪</div>
+          <div className="text-6xl mb-4">📛</div>
           <h1 className="text-4xl font-black text-white mb-3">Claim Your <span className="text-[#3b82f6]">Name</span></h1>
           <p className="text-slate-400 text-sm max-w-sm mx-auto">Register your on-chain identity on Arc. First come, first served — forever yours.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-6">
-          {[{ label: "Registered", value: total?.toString() ?? "—", icon: "🪪" }, { label: "Your Name", value: isRegistered ? profile.name : "—", icon: "✨" }].map(s => (
+          {[{ label: "Registered", value: total?.toString() ?? "—", icon: "📛" }, { label: "Your Name", value: isRegistered ? profile.name : "—", icon: "✨" }].map(s => (
             <div key={s.label} className="bg-slate-900/60 border border-white/8 rounded-xl px-4 py-3 text-center">
               <div className="text-lg mb-0.5">{s.icon}</div>
               <div className="text-white font-bold text-lg truncate">{s.value}</div>
@@ -66,7 +66,7 @@ export default function App() {
           </div>
         ) : (
           <div className="bg-gradient-to-br from-slate-900 to-slate-800/50 border border-white/10 rounded-2xl p-6 mb-6 shadow-2xl">
-            <h2 className="text-xl font-bold text-white mb-4">Register Your Name 🪪</h2>
+            <h2 className="text-xl font-bold text-white mb-4">Register Your Name 📛</h2>
             <div className="space-y-3 mb-4">
               <div>
                 <input value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value.toLowerCase().replace(/[^a-z0-9]/g,'')}))}
@@ -85,7 +85,7 @@ export default function App() {
             : <button onClick={() => writeContract({ address: ADDR, abi: ABI, functionName: "register", args: [form.name, form.bio, ""] })}
                 disabled={isLoading || !form.name || form.name.length < 3 || !isAvailable}
                 className="w-full py-3 rounded-xl font-bold text-sm bg-[#3b82f6] text-white hover:bg-[#60a5fa] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
-                {isLoading ? <><svg className="spinner w-4 h-4 border-2 border-current border-t-transparent rounded-full" viewBox="0 0 24 24" />{isPending ? "Confirm…" : "Registering…"}</> : "🪪 Register Name"}
+                {isLoading ? <><svg className="spinner w-4 h-4 border-2 border-current border-t-transparent rounded-full" viewBox="0 0 24 24" />{isPending ? "Confirm…" : "Registering…"}</> : "📛 Register Name"}
               </button>}
             {error && <p className="mt-2 text-red-400 text-xs text-center">{error.message?.includes("User rejected") ? "Cancelled" : error.message?.slice(0, 80)}</p>}
           </div>
@@ -94,7 +94,7 @@ export default function App() {
         <div className="grid grid-cols-2 gap-2">
           {names.map((name, i) => (
             <div key={i} className="bg-slate-900/70 border border-white/8 rounded-xl px-4 py-3 flex items-center gap-2">
-              <span>🪪</span><span className="text-[#3b82f6] font-mono font-bold text-sm">{name}</span>
+              <span>📛</span><span className="text-[#3b82f6] font-mono font-bold text-sm">{name}</span>
             </div>
           ))}
           {names.length === 0 && <div className="col-span-2 text-center py-8 text-slate-500">No names registered yet</div>}
